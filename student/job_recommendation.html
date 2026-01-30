@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Recommendation | PLACIFY</title>
+
+  <!-- This file is inside /student -->
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <style>
+    body{
+      display:block;
+      align-items: unset;
+      justify-content: unset;
+      min-height: 100vh;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 22px 16px 44px;
+    }
+
+    .topline{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .back-link{
+      display:inline-block;
+      text-decoration:none;
+      font-weight: 800;
+      color:#374151;
+      opacity: 0.9;
+    }
+    .back-link:hover{ opacity: 1; }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(17,24,39,0.06);
+      border: 1px solid rgba(17,24,39,0.06);
+      color:#111827;
+      text-decoration:none;
+      font-weight: 800;
+      font-size: 13px;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .pill:hover{ transform: translateY(-1px); filter: brightness(1.02); }
+
+    .card{
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(17,24,39,0.08);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.10);
+      overflow:hidden;
+      position: relative;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0 0 auto 0;
+      height: 8px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+    }
+
+    .head{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    h1{
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.2px;
+    }
+
+    .meta{
+      margin: 6px 0 0;
+      color:#6b7280;
+      font-size: 13px;
+    }
+
+    .badge{
+      display:inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 12px;
+      background: rgba(17,24,39,0.06);
+      color:#374151;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .elig{
+      margin-top: 14px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(17,24,39,0.08);
+      background: #fff;
+    }
+
+    .elig strong{ font-size: 13px; color:#374151; }
+    .status{
+      font-weight: 1000;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .bad{ background: rgba(239,68,68,0.14); color:#991b1b; }
+    .ok{ background: rgba(34,197,94,0.14); color:#166534; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 850px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .box{
+      background:#fff;
+      border: 1px solid rgba(17,24,39,0.06);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .box h2{
+      margin: 0 0 8px;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    ul{
+      margin: 0;
+      padding-left: 18px;
+      color:#111827;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .cta{
+      margin-top: 16px;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hint{
+      margin: 0;
+      color:#6b7280;
+      font-size: 13px;
+    }
+
+    .btn-primary{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      font-weight: 1000;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      box-shadow: 0 14px 24px rgba(37,99,235,0.20);
+      transition: transform .18s ease, filter .18s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover{
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    .tiny{
+      margin-top: 10px;
+      color:#6b7280;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topline">
+      <a class="back-link" href="./placify_student_home.html">← Back to Dashboard</a>
+      <a class="pill" href="./student_my_applications.html">📄 My Applications</a>
+    </div>
+
+    <section class="card">
+      <div class="head">
+        <div>
+          <h1>Company: Accenture</h1>
+          <p class="meta">
+            Role: <strong>Data Analyst</strong> &nbsp;•&nbsp;
+            Category: <strong>Core</strong>
+          </p>
+        </div>
+        <span class="badge">Recommended</span>
+      </div>
+
+      <div class="elig">
+        <strong>Eligibility Status</strong>
+        <span class="status bad">❌ Not Eligible</span>
+      </div>
+
+      <div class="grid">
+        <div class="box">
+          <h2>✔ Matched Skills</h2>
+          <ul>
+            <li>Python</li>
+            <li>SQL</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h2>❌ Missing Skills</h2>
+          <ul>
+            <li>Power BI</li>
+            <li>Statistics</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta">
+        <p class="hint">📌 Suggested Action: Learn the missing skills to become eligible.</p>
+        <a class="btn-primary" href="./skill_gap.html">View Skill Recommendations →</a>
+      </div>
+
+      <p class="tiny">Tip: once you complete the missing skills, your eligibility can turn ✅.</p>
+    </section>
+  </div>
+</body>
+</html>

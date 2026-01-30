@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Faculty | PLACIFY</title>
+
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+
+<body class="auth-body theme-faculty">
+  <div class="auth-shell">
+
+    <a class="back-link" href="../login.html">← Back</a>
+
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-icon">👩‍🏫</div>
+        <div>
+          <h1 class="auth-title">Faculty Login</h1>
+          <p class="auth-sub">Academic access for Placify faculty.</p>
+        </div>
+      </div>
+
+      <form class="auth-form"
+        onsubmit="
+          event.preventDefault();
+          sessionStorage.setItem('facultyLoggedIn','true');
+          window.location.href='placify_faculty_home.html';
+        ">
+
+        <label>Email</label>
+        <input type="email" placeholder="faculty@college.edu" required />
+
+        <label>Password</label>
+        <input type="password" placeholder="••••••••" required />
+
+        <button class="auth-btn" type="submit">Sign In</button>
+
+        <p class="auth-foot">
+          Need access?
+          <a class="fake-link"
+             href='https://wa.me/919876543210?text=Hello%20Admin%2C%20I%20need%20faculty%20access%20to%20Placify'
+             target="_blank">
+            Contact admin
+          </a>
+        </p>
+      </form>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,430 @@
+/* ==========================================
+   PLACIFY — ONE CSS FOR ALL PAGES (SAFE)
+   Works for: landing, login, dashboards, tables
+   ========================================== */
+
+/* ---------- Reset ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  line-height: 1.45;
+  color: #0f172a;
+  background: #eef2ff;
+}
+a{ color: inherit; text-decoration: none; }
+a:hover{ text-decoration: underline; }
+img{ max-width: 100%; display: block; }
+
+/* ---------- Theme accents ---------- */
+.theme-student{ --accent:#4f46e5; --accent2:#6366f1; }
+.theme-faculty{ --accent:#16a34a; --accent2:#22c55e; }
+.theme-placement{ --accent:#f59e0b; --accent2:#fb7185; }
+
+/* Default accent (if theme class missing) */
+:root{ --accent:#4f46e5; --accent2:#6366f1; }
+
+/* ---------- Layout helpers ---------- */
+.wrap{ max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+.muted{ color:#475569; }
+.spacer{ height: 14px; }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,.12);
+  background: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn:hover{ filter: brightness(0.98); text-decoration: none; }
+.btn-primary{
+  border: none;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 10px 22px rgba(0,0,0,.10);
+}
+.btn-ghost{
+  background: transparent;
+  border: 1px solid rgba(15,23,42,.16);
+}
+.btn-danger{
+  border: none;
+  background: #ef4444;
+  color: #fff;
+}
+
+/* ---------- Cards ---------- */
+.card{
+  background: #ffffff;
+  border: 1px solid rgba(15,23,42,.10);
+  border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(0,0,0,.08);
+}
+.card-pad{ padding: 22px; }
+
+/* =====================================================
+   LANDING PAGE (index.html)
+   Use <body class="landing theme-student"> for accent
+   ===================================================== */
+body.landing{
+  background:
+    radial-gradient(900px 500px at 20% 20%, rgba(79,70,229,.18), transparent 60%),
+    radial-gradient(900px 500px at 80% 20%, rgba(99,102,241,.14), transparent 60%),
+    linear-gradient(135deg, #eef2ff, #f8fafc);
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  color: #0f172a;
+}
+.landing-card{
+  width: min(560px, 100%);
+  text-align: center;
+  padding: 42px 28px;
+}
+.logo{
+  font-size: 44px;
+  letter-spacing: .5px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+.tagline{
+  color:#475569;
+  margin-bottom: 22px;
+}
+.landing-card .btn-primary{
+  padding: 12px 22px;
+  border-radius: 14px;
+}
+
+/* =====================================================
+   AUTH PAGES (Student/Faculty/Placement login pages)
+   Your HTML uses: auth-body, auth-shell, back-link,
+   auth-card, auth-header, auth-icon, auth-title,
+   auth-sub, auth-form, auth-btn, auth-foot, fake-link
+   ===================================================== */
+body.auth-body{
+  background:
+    radial-gradient(800px 500px at 20% 15%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+    radial-gradient(700px 500px at 80% 15%, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 60%),
+    linear-gradient(135deg, #eef2ff, #f8fafc);
+  min-height: 100vh;
+}
+.auth-shell{
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 44px 16px;
+  position: relative;
+}
+.back-link{
+  position:absolute;
+  top: 18px;
+  left: 18px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15,23,42,.14);
+  background: rgba(255,255,255,.70);
+  color: #0f172a;
+  font-weight: 800;
+}
+.back-link:hover{ text-decoration: none; filter: brightness(.98); }
+
+.auth-card{
+  width: min(460px, 100%);
+  background: #fff;
+  border: 1px solid rgba(15,23,42,.10);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.12);
+}
+.auth-header{
+  display:flex;
+  gap: 14px;
+  align-items:center;
+  margin-bottom: 16px;
+}
+.auth-icon{
+  width: 54px;
+  height: 54px;
+  display:grid;
+  place-items:center;
+  border-radius: 16px;
+  font-size: 24px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, white), #fff);
+  border: 1px solid rgba(15,23,42,.10);
+}
+.auth-title{
+  font-size: 22px;
+  font-weight: 900;
+}
+.auth-sub{
+  color:#475569;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.auth-form{
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
+}
+.auth-form label{
+  font-size: 13px;
+  color:#475569;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.auth-form input{
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,.14);
+  outline: none;
+}
+.auth-form input:focus{
+  border-color: color-mix(in srgb, var(--accent) 50%, rgba(15,23,42,.14));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.auth-btn{
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  color:#fff;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 12px 26px rgba(0,0,0,.12);
+}
+.auth-btn:hover{ filter: brightness(1.03); }
+.auth-foot{
+  margin-top: 12px;
+  font-size: 13px;
+  color:#475569;
+  text-align:center;
+}
+.fake-link{
+  color: var(--accent);
+  font-weight: 900;
+}
+.fake-link:hover{ text-decoration: underline; }
+
+/* =====================================================
+   DASHBOARD PAGES
+   Use: <body class="dashboard-body theme-student"> etc.
+   and: dash-header, dash-title, dash-actions, dash-container,
+   dash-grid, dash-card, logout-btn
+   ===================================================== */
+body.dashboard-body{
+  background:
+    radial-gradient(900px 600px at 15% 10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+    radial-gradient(900px 600px at 85% 10%, color-mix(in srgb, var(--accent2) 10%, transparent), transparent 60%),
+    linear-gradient(135deg, #eef2ff, #f8fafc);
+  min-height: 100vh;
+}
+
+.dash-header{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,.85);
+  border-bottom: 1px solid rgba(15,23,42,.10);
+  backdrop-filter: blur(10px);
+}
+.dash-title{
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+.dash-actions{
+  display:flex;
+  gap: 10px;
+  align-items:center;
+}
+.logout-btn{
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(15,23,42,.12);
+  background: #fff;
+  font-weight: 900;
+  cursor:pointer;
+}
+.logout-btn:hover{ filter: brightness(.98); }
+
+.dash-container{ max-width: 1100px; margin: 22px auto; padding: 0 16px 28px; }
+.dash-grid{
+  display:grid;
+  gap: 14px;
+  grid-template-columns: repeat(12, minmax(0,1fr));
+}
+.dash-card{ grid-column: span 12; }
+@media (min-width: 860px){
+  .dash-card.half{ grid-column: span 6; }
+  .dash-card.third{ grid-column: span 4; }
+}
+.dash-card .card-pad h3{
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 900;
+}
+.dash-card .card-pad p, .dash-card .card-pad li{ color:#475569; }
+.dash-card .card-pad ul{ margin-left: 18px; margin-top: 8px; }
+
+/* ---------- Tables ---------- */
+table{
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: #fff;
+}
+th, td{
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(15,23,42,.08);
+}
+th{
+  background: rgba(15,23,42,.03);
+  font-size: 13px;
+  color:#0f172a;
+  font-weight: 900;
+}
+td{ color:#475569; }
+
+/* ---------- Small utility spacing for older pages ---------- */
+.container{ max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+
+/* ==============================
+   ROLE SELECTION (login.html)
+   ============================== */
+
+.role-body{
+  min-height: 100vh;
+  background:
+    radial-gradient(800px 500px at 15% 15%, rgba(99,102,241,.25), transparent 60%),
+    radial-gradient(800px 500px at 85% 20%, rgba(14,165,233,.18), transparent 60%),
+    linear-gradient(135deg, #eef2ff, #f8fafc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+.role-wrapper{
+  width: 100%;
+  padding: 24px;
+}
+
+.role-card-main{
+  max-width: 900px;
+  margin: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 34px 28px 28px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.15);
+}
+
+.role-title-main{
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.role-sub-main{
+  color: #475569;
+  margin-bottom: 26px;
+}
+
+.role-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.role-card{
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px;
+  color: #0f172a;
+  box-shadow: 0 14px 36px rgba(0,0,0,.12);
+  transition: transform .2s ease, box-shadow .2s ease;
+  position: relative;
+  text-decoration: none; /* stop underline */
+}
+.role-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.18);
+  text-decoration: none; /* stop underline */
+}
+
+/* headings */
+.role-card h3{
+  margin: 14px 0 6px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.role-card p{
+  color: #475569;
+  font-size: 14px;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.role-cta{
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.role-tag{
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  text-decoration: none;
+}
+
+/* Accent borders */
+.role-card.student{ border-top: 5px solid #2563eb; }
+.role-card.faculty{ border-top: 5px solid #7c3aed; }
+.role-card.placement{ border-top: 5px solid #059669; }
+
+.role-foot{
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+/* emoji spacing (works if you wrap emoji in <span class="role-emoji">) */
+.role-emoji{
+  display: inline-block;
+  margin-right: 2px;
+  line-height: 1;
+}
+
+/* remove underline inside role cards (because whole card is <a>) */
+.role-card h3, .role-card p, .role-card span{
+  text-decoration: none;
+}
+
+@media (max-width: 900px){
+  .role-grid{ grid-template-columns: 1fr; }
+}

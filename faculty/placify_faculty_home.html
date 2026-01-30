@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Faculty Dashboard | PLACIFY</title>
+
+  <!-- IMPORTANT: this file is inside /faculty -->
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <style>
+    body{
+      display:block;
+      align-items: unset;
+      justify-content: unset;
+      min-height: 100vh;
+    }
+
+    .dash{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 22px 16px 40px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(17,24,39,0.08);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.10);
+      position: sticky;
+      top: 12px;
+      z-index: 5;
+    }
+
+    .brand-left{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      min-width: 240px;
+    }
+
+    .logo-dot{
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4f46e5, #a78bfa);
+      box-shadow: 0 10px 18px rgba(79,70,229,0.25);
+      flex: 0 0 auto;
+    }
+
+    .brand-title{
+      margin:0;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .welcome{
+      margin:0;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .top-actions{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(17,24,39,0.06);
+      border: 1px solid rgba(17,24,39,0.06);
+      color:#111827;
+      text-decoration:none;
+      font-weight: 800;
+      font-size: 13px;
+      transition: transform .15s ease, filter .15s ease;
+      cursor: pointer;
+    }
+    .pill:hover{ transform: translateY(-1px); filter: brightness(1.02); }
+
+    .pill-primary{
+      background: linear-gradient(90deg, #4f46e5, #a78bfa);
+      color: white;
+      border: none;
+    }
+
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 650px){
+      .kpis{ grid-template-columns: 1fr; }
+      .brand-left{ min-width: unset; }
+    }
+
+    .kpi{
+      border-radius: 18px;
+      padding: 12px;
+      border: 1px solid rgba(17,24,39,0.06);
+      background: #fff;
+    }
+    .kpi .label{ color:#6b7280; font-size: 12px; margin-bottom: 6px; }
+    .kpi .value{ font-size: 20px; font-weight: 900; }
+    .kpi .hint{ color:#6b7280; font-size: 12px; margin-top: 4px; }
+
+    .grid{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(17,24,39,0.08);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.10);
+    }
+
+    .card h2{
+      margin: 0 0 10px;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .sub{
+      margin: -4px 0 12px;
+      color:#6b7280;
+      font-size: 13px;
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid rgba(17,24,39,0.06);
+    }
+    th, td{
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(17,24,39,0.06);
+      font-size: 13px;
+    }
+    th{
+      background: rgba(79,70,229,0.08);
+      color:#111827;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    tr:last-child td{ border-bottom: none; }
+
+    .tag{
+      display:inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 12px;
+      background: rgba(17,24,39,0.06);
+      color:#374151;
+      white-space: nowrap;
+    }
+    .tag-warn{ background: rgba(245,158,11,0.16); color:#92400e; }
+    .tag-ok{ background: rgba(34,197,94,0.14); color:#166534; }
+    .tag-bad{ background: rgba(239,68,68,0.14); color:#991b1b; }
+
+    .btn-sm{
+      display:inline-block;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-decoration:none;
+      font-weight: 900;
+      font-size: 12px;
+      background: rgba(79,70,229,0.10);
+      color:#4338ca;
+      border: 1px solid rgba(79,70,229,0.18);
+      transition: transform .15s ease, filter .15s ease;
+      cursor: pointer;
+    }
+    .btn-sm:hover{ transform: translateY(-1px); filter: brightness(1.02); }
+
+    .right-col .card + .card{ margin-top: 16px; }
+
+    .list{
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mini{
+      background:#fff;
+      border: 1px solid rgba(17,24,39,0.06);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .mini .t{ font-weight: 900; margin:0 0 4px; }
+    .mini .d{ margin:0; color:#6b7280; font-size: 13px; }
+
+    .actions-row{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .note{
+      margin-top: 10px;
+      color:#6b7280;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dash">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand-left">
+        <div class="logo-dot"></div>
+        <div>
+          <p class="brand-title">PLACIFY</p>
+          <p class="welcome">Welcome, <strong>Faculty</strong> 👩‍🏫</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="pill" href="./faculty_student_progress.html">📊 Student Progress</a>
+        <a class="pill" href="./faculty_skill_resources.html">📚 Skill Resources</a>
+        <a class="pill pill-primary" href="../login.html">↩ Logout</a>
+      </div>
+    </header>
+
+    <!-- KPIs -->
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Assigned students</div>
+        <div class="value" id="kpiStudents">0</div>
+        <div class="hint">your mentorship list</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Pending verifications</div>
+        <div class="value" id="kpiVerify">0</div>
+        <div class="hint">skills awaiting approval</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Resources pending</div>
+        <div class="value" id="kpiRes">0</div>
+        <div class="hint">awaiting review</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT -->
+      <div class="left-col">
+        <section class="card">
+          <h2>🎓 Students Assigned to You</h2>
+          <p class="sub">Quickly identify who needs support and what skill gaps are common.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Year</th>
+                <th>Weak Skill</th>
+                <th>Progress</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody">
+              <!-- filled by JS -->
+            </tbody>
+          </table>
+
+          <p class="note">Tip: “Weak Skill” comes from student skill-gap + placements requirements.</p>
+        </section>
+
+        <section class="card" style="margin-top:16px;">
+          <h2>✅ Skill Verification Queue</h2>
+          <p class="sub">Approve or reject evidence (demo actions for now).</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Skill</th>
+                <th>Evidence</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="verifyBody">
+              <!-- filled by JS -->
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right-col">
+        <section class="card">
+          <h2>📌 Quick Actions</h2>
+          <p class="sub">Common faculty tasks.</p>
+
+          <div class="list">
+            <div class="mini">
+              <p class="t">Add curated resources</p>
+              <p class="d">Submit links for Power BI, Stats, Python etc.</p>
+              <a class="btn-sm" href="./faculty_skill_resources.html">Open →</a>
+            </div>
+            <div class="mini">
+              <p class="t">Review student progress</p>
+              <p class="d">Check learning tracker completion.</p>
+              <a class="btn-sm" href="./faculty_student_progress.html">Open →</a>
+            </div>
+            <div class="mini">
+              <p class="t">Verify skill evidence</p>
+              <p class="d">Approve student uploads / links.</p>
+              <button class="btn-sm" type="button" onclick="document.getElementById('verifyBody').scrollIntoView({behavior:'smooth'});">
+                Go to Queue →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>📚 Resource Status</h2>
+          <p class="sub">Placement-approved learning content.</p>
+
+          <div class="list" id="resourceList">
+            <!-- filled by JS -->
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mock data (replace with backend later)
+    const students = [
+      { name: "Bhaavana", year: "3rd", weak: "Power BI", progress: 45 },
+      { name: "Sai Kiran", year: "3rd", weak: "Statistics", progress: 30 },
+      { name: "Ananya", year: "2nd", weak: "SQL", progress: 70 },
+      { name: "Rahul", year: "4th", weak: "Python", progress: 55 },
+    ];
+
+    const verifications = [
+      { student: "Bhaavana", skill: "Power BI", evidence: "Dashboard screenshot link", status: "Pending" },
+      { student: "Sai Kiran", skill: "Statistics", evidence: "Notes / quiz score", status: "Pending" },
+      { student: "Ananya", skill: "SQL", evidence: "LeetCode SQL track", status: "Approved" },
+    ];
+
+    const resources = [
+      { skill: "Power BI", type: "Video", status: "Pending" },
+      { skill: "Statistics", type: "PDF", status: "Approved" },
+      { skill: "Python", type: "Playlist", status: "Approved" },
+    ];
+
+    const studentsBody = document.getElementById("studentsBody");
+    const verifyBody = document.getElementById("verifyBody");
+    const resourceList = document.getElementById("resourceList");
+
+    function progressTag(p){
+      if(p >= 70) return `<span class="tag tag-ok">${p}%</span>`;
+      if(p >= 40) return `<span class="tag tag-warn">${p}%</span>`;
+      return `<span class="tag tag-bad">${p}%</span>`;
+    }
+
+    students.forEach(s => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${s.name}</td>
+        <td>${s.year}</td>
+        <td>${s.weak}</td>
+        <td>${progressTag(s.progress)}</td>
+        <td><a class="btn-sm" href="./faculty_student_progress.html">View</a></td>
+      `;
+      studentsBody.appendChild(tr);
+    });
+
+    function statusTag(st){
+      if(st === "Approved") return `<span class="tag tag-ok">Approved</span>`;
+      if(st === "Rejected") return `<span class="tag tag-bad">Rejected</span>`;
+      return `<span class="tag tag-warn">Pending</span>`;
+    }
+
+    verifications.forEach((v, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${v.student}</td>
+        <td>${v.skill}</td>
+        <td>${v.evidence}</td>
+        <td id="st-${idx}">${statusTag(v.status)}</td>
+        <td>
+          <div class="actions-row">
+            <button class="btn-sm" type="button" onclick="setStatus(${idx}, 'Approved')">Approve</button>
+            <button class="btn-sm" type="button" onclick="setStatus(${idx}, 'Rejected')">Reject</button>
+          </div>
+        </td>
+      `;
+      verifyBody.appendChild(tr);
+    });
+
+    resources.forEach(r => {
+      const div = document.createElement("div");
+      div.className = "mini";
+      const st = r.status === "Approved"
+        ? `<span class="tag tag-ok">Approved</span>`
+        : `<span class="tag tag-warn">Pending</span>`;
+      div.innerHTML = `
+        <p class="t">${r.skill} <span style="font-weight:700; color:#6b7280;">(${r.type})</span></p>
+        <p class="d">Status: ${st}</p>
+      `;
+      resourceList.appendChild(div);
+    });
+
+    // KPIs
+    const pendingVerify = verifications.filter(v => v.status === "Pending").length;
+    const pendingRes = resources.filter(r => r.status === "Pending").length;
+
+    document.getElementById("kpiStudents").textContent = students.length;
+    document.getElementById("kpiVerify").textContent = pendingVerify;
+    document.getElementById("kpiRes").textContent = pendingRes;
+
+    // Demo approve/reject
+    function setStatus(i, status){
+      verifications[i].status = status;
+      const cell = document.getElementById(`st-${i}`);
+      cell.innerHTML = statusTag(status);
+
+      // update KPI live
+      const newPending = verifications.filter(v => v.status === "Pending").length;
+      document.getElementById("kpiVerify").textContent = newPending;
+    }
+    window.setStatus = setStatus;
+  </script>
+</body>
+</html>

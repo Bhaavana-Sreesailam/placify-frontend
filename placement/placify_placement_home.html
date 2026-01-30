@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Placement Dashboard | PLACIFY</title>
+
+  <!-- inside /placement -->
+  <link rel="stylesheet" href="../assets/css/style.css" />
+
+  <style>
+    body{
+      display:block;
+      align-items: unset;
+      justify-content: unset;
+      min-height: 100vh;
+    }
+
+    .dash{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 16px 40px;
+    }
+
+    /* Topbar */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(17,24,39,0.08);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.10);
+      position: sticky;
+      top: 12px;
+      z-index: 5;
+    }
+
+    .brand-left{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      min-width: 240px;
+    }
+
+    .logo-dot{
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0d9488, #2dd4bf);
+      box-shadow: 0 10px 18px rgba(13,148,136,0.25);
+    }
+
+    .brand-title{
+      margin:0;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .welcome{
+      margin:0;
+      color:#6b7280;
+      font-size: 13px;
+    }
+
+    .top-actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(17,24,39,0.06);
+      border: 1px solid rgba(17,24,39,0.06);
+      color:#111827;
+      text-decoration:none;
+      font-weight: 800;
+      font-size: 13px;
+      transition: transform .15s ease, filter .15s ease;
+      cursor: pointer;
+    }
+    .pill:hover{ transform: translateY(-1px); filter: brightness(1.02); }
+
+    .pill-primary{
+      background: linear-gradient(90deg, #0d9488, #2dd4bf);
+      color:white;
+      border:none;
+    }
+
+    /* KPIs */
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 800px){
+      .kpis{ grid-template-columns: 1fr 1fr; }
+    }
+
+    .kpi{
+      background:#fff;
+      border:1px solid rgba(17,24,39,0.06);
+      border-radius:18px;
+      padding:12px;
+    }
+    .kpi .label{ color:#6b7280; font-size:12px; margin-bottom:6px; }
+    .kpi .value{ font-size:20px; font-weight:900; }
+    .kpi .hint{ color:#6b7280; font-size:12px; margin-top:4px; }
+
+    /* Layout */
+    .grid{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(17,24,39,0.08);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.10);
+    }
+
+    .card h2{
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .sub{
+      margin: -4px 0 12px;
+      color:#6b7280;
+      font-size: 13px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:#fff;
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid rgba(17,24,39,0.06);
+    }
+    th, td{
+      padding:12px 10px;
+      text-align:left;
+      border-bottom:1px solid rgba(17,24,39,0.06);
+      font-size:13px;
+    }
+    th{
+      background: rgba(13,148,136,0.08);
+      font-size:12px;
+      letter-spacing:.8px;
+      text-transform:uppercase;
+    }
+    tr:last-child td{ border-bottom:none; }
+
+    .tag{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:12px;
+    }
+    .tag-ok{ background: rgba(34,197,94,0.14); color:#166534; }
+    .tag-warn{ background: rgba(245,158,11,0.16); color:#92400e; }
+    .tag-bad{ background: rgba(239,68,68,0.14); color:#991b1b; }
+
+    .btn-sm{
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:10px;
+      font-size:12px;
+      font-weight:900;
+      background: rgba(13,148,136,0.12);
+      color:#0f766e;
+      border:1px solid rgba(13,148,136,0.22);
+      cursor:pointer;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn-sm:hover{ transform: translateY(-1px); filter: brightness(1.02); }
+
+    .right .card + .card{ margin-top: 16px; }
+
+    .mini{
+      background:#fff;
+      border:1px solid rgba(17,24,39,0.06);
+      border-radius:16px;
+      padding:12px;
+      margin-bottom:10px;
+    }
+    .mini:last-child{ margin-bottom:0; }
+    .mini .t{ font-weight:900; margin:0 0 4px; }
+    .mini .d{ margin:0; color:#6b7280; font-size:13px; }
+
+    .actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dash">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand-left">
+        <div class="logo-dot"></div>
+        <div>
+          <p class="brand-title">PLACIFY</p>
+          <p class="welcome">Placement Office Dashboard</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="pill" href="./placement_create_recruitment.html">➕ Create Recruitment</a>
+        <a class="pill pill-primary" href="../login.html">↩ Logout</a>
+      </div>
+    </header>
+
+    <!-- KPIs -->
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Ongoing recruitments</div>
+        <div class="value" id="kpiRec">0</div>
+        <div class="hint">active drives</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Applications</div>
+        <div class="value" id="kpiApps">0</div>
+        <div class="hint">total received</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Eligible</div>
+        <div class="value" id="kpiEligible">0</div>
+        <div class="hint">auto-screened</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Shortlisted</div>
+        <div class="value" id="kpiShort">0</div>
+        <div class="hint">final stage</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT -->
+      <div class="left">
+        <section class="card">
+          <h2>📢 Ongoing Recruitments</h2>
+          <p class="sub">Manage active drives and view applicant volume.</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>CTC</th>
+                <th>Applicants</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recBody"></tbody>
+          </table>
+        </section>
+
+        <section class="card" style="margin-top:16px;">
+          <h2>📄 Applications Queue</h2>
+          <p class="sub">Shortlist or reject applications (demo).</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Eligibility</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="appBody"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+        <section class="card">
+          <h2>⚡ Quick Actions</h2>
+          <p class="sub">Common placement tasks.</p>
+
+          <div class="mini">
+            <p class="t">Create new recruitment</p>
+            <p class="d">Add company, role, eligibility & deadlines.</p>
+            <a class="btn-sm" href="./placement_create_recruitment.html">Open →</a>
+          </div>
+
+          <div class="mini">
+            <p class="t">View analytics</p>
+            <p class="d">Eligibility trends and placements.</p>
+            <a class="btn-sm" href="./placement_analytics.html">Open →</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mock data
+    const recruitments = [
+      { company:"Accenture", role:"Data Analyst", ctc:"6.0 LPA", applicants:42, status:"Open" },
+      { company:"TCS", role:"ASE", ctc:"3.5 LPA", applicants:88, status:"Open" },
+      { company:"Infosys", role:"ML Trainee", ctc:"4.5 LPA", applicants:31, status:"Closed" },
+    ];
+
+    const applications = [
+      { student:"Bhaavana", company:"Accenture", role:"Data Analyst", eligible:true },
+      { student:"Sai Kiran", company:"Accenture", role:"Data Analyst", eligible:false },
+      { student:"Ananya", company:"TCS", role:"ASE", eligible:true },
+    ];
+
+    const recBody = document.getElementById("recBody");
+    const appBody = document.getElementById("appBody");
+
+    recruitments.forEach(r=>{
+      const tr=document.createElement("tr");
+      tr.innerHTML=`
+        <td>${r.company}</td>
+        <td>${r.role}</td>
+        <td>${r.ctc}</td>
+        <td>${r.applicants}</td>
+        <td><span class="tag ${r.status==="Open"?"tag-ok":"tag-bad"}">${r.status}</span></td>
+      `;
+      recBody.appendChild(tr);
+    });
+
+    let shortlisted = 0;
+    let eligibleCount = applications.filter(a=>a.eligible).length;
+
+    applications.forEach((a,i)=>{
+      const tr=document.createElement("tr");
+      tr.innerHTML=`
+        <td>${a.student}</td>
+        <td>${a.company}</td>
+        <td>${a.role}</td>
+        <td><span class="tag ${a.eligible?"tag-ok":"tag-bad"}">${a.eligible?"Eligible":"Not Eligible"}</span></td>
+        <td class="actions">
+          <button class="btn-sm" onclick="shortlist(${i})">Shortlist</button>
+          <button class="btn-sm" onclick="reject(${i})">Reject</button>
+        </td>
+      `;
+      appBody.appendChild(tr);
+    });
+
+    function updateKPIs(){
+      document.getElementById("kpiRec").textContent = recruitments.length;
+      document.getElementById("kpiApps").textContent = applications.length;
+      document.getElementById("kpiEligible").textContent = eligibleCount;
+      document.getElementById("kpiShort").textContent = shortlisted;
+    }
+
+    function shortlist(i){
+      shortlisted++;
+      updateKPIs();
+    }
+    function reject(i){
+      updateKPIs();
+    }
+
+    updateKPIs();
+  </script>
+</body>
+</html>
